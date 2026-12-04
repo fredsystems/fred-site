@@ -35,12 +35,14 @@
           src = ./.;
 
           check_javascript = true;
-          check_python = false;
 
           javascript = {
             enableBiome = true;
             enableTsc = true;
             tsConfig = "./tsconfig.json";
+            # The project's own tsc (npm owns TypeScript here); CI runs `npm i`
+            # before the hooks.
+            tscCommand = "node_modules/.bin/tsc";
           };
 
           extraExcludes = [
@@ -65,12 +67,7 @@
               pkgs.nodejs
             ];
 
-            buildInputs =
-              enabledPackages
-              ++ (with pkgs; [
-                nodejs
-                typescript
-              ]);
+            buildInputs = enabledPackages;
 
             shellHook = ''
               ${shellHook}
