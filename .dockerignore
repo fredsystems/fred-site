@@ -40,3 +40,11 @@ README.md
 .vscode/
 .idea/
 *.swp
+
+# Nix dev shell, direnv and local tooling
+.envrc
+renovate.json
+
+# Documentation and licensing
+*.md
+*.MD
